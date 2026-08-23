@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff7fb">
+  <meta name="description" content="Moodify — a tiny happy corner for your feelings.">
+  <title>Moodify — Your tiny happy corner 🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="light">
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Moodify home">
+      <span class="brand-mark">♡</span>
+      <span>Moodify</span>
+    </a>
+    <div class="top-actions">
+      <span class="date" id="date"></span>
+      <button class="icon-button" id="themeToggle" aria-label="Toggle dark mode">☾</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="pill">✦ your tiny happy corner</span>
+        <h1>Hey there.<br><span>How's your heart?</span></h1>
+        <p>There is no wrong answer. Pick whatever feels closest right now — even if you're not sure. ♡</p>
+      </div>
+
+      <div class="character-wrap" aria-hidden="true">
+        <div class="orbit orbit-one">✦</div>
+        <div class="orbit orbit-two">♡</div>
+        <div class="character-shadow"></div>
+        <div class="character" id="character">
+          <div class="ear left"></div>
+          <div class="ear right"></div>
+          <div class="face">
+            <div class="eye left-eye"></div>
+            <div class="eye right-eye"></div>
+            <div class="blush left-blush"></div>
+            <div class="blush right-blush"></div>
+            <div class="mouth">⌣</div>
+          </div>
+          <div class="body"></div>
+          <div class="heart">♡</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="mood-section">
+      <div class="section-heading">
+        <div>
+          <span class="mini-label">RIGHT NOW</span>
+          <h2>Choose your mood</h2>
+        </div>
+        <span class="hint">tap one ✨</span>
+      </div>
+
+      <div class="mood-grid">
+        <button class="mood-card" data-mood="happy"><span class="mood-emoji">🥰</span><span>Happy</span><small>feeling good</small></button>
+        <button class="mood-card" data-mood="good"><span class="mood-emoji">😎</span><span>Good</span><small>pretty chill</small></button>
+        <button class="mood-card" data-mood="excited"><span class="mood-emoji">🤩</span><span>Excited</span><small>full of energy</small></button>
+        <button class="mood-card" data-mood="tired"><span class="mood-emoji">😴</span><span>Tired</span><small>need a pause</small></button>
+        <button class="mood-card" data-mood="sad"><span class="mood-emoji">🥺</span><span>Sad</span><small>having a hard day</small></button>
+        <button class="mood-card" data-mood="angry"><span class="mood-emoji">😤</span><span>Angry</span><small>need some space</small></button>
+      </div>
+    </section>
+
+    <section class="message-section" id="messageSection">
+      <div class="message-top">
+        <span class="message-icon" id="messageIcon">💌</span>
+        <span class="mini-label">A LITTLE NOTE FOR YOU</span>
+      </div>
+      <div class="message-content">
+        <p class="message" id="message">Pick a mood and I'll leave you something nice here.</p>
+        <button class="another" id="another">Give me another <span>↗</span></button>
+      </div>
+      <div class="message-decoration">✦　♡　✦</div>
+    </section>
+
+    <section class="garden-section">
+      <div class="section-heading">
+        <div>
+          <span class="mini-label">YOUR WEEK</span>
+          <h2>Mood garden 🌷</h2>
+        </div>
+        <button class="clear" id="clearHistory">clear history</button>
+      </div>
+
+      <div class="garden" id="garden">
+        <div class="empty-garden">
+          <div>🌱</div>
+          <p>Your little garden is waiting.</p>
+          <small>Choose a mood to plant your first flower.</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Made with ♡ by Omar</span>
+    <span>·</span>
+    <span>no accounts · no tracking · just vibes</span>
+  </footer>
+
+  <div class="toast" id="toast">Mood saved 🌷</div>
+  <script src="script.js"></script>
+</body>
+</html>

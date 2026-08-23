@@ -1,0 +1,69 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#fff8fc;--surface:rgba(255,255,255,.72);--solid:#fff;
+  --text:#302633;--muted:#887b88;--line:#f0dce8;
+  --pink:#ff79ae;--pink-soft:#ffe8f2;--purple:#9a8be7;
+  --shadow:0 24px 70px rgba(170,105,145,.13)
+}
+[data-theme="dark"]{
+  --bg:#19161f;--surface:rgba(39,34,47,.82);--solid:#29232f;
+  --text:#fff5fb;--muted:#b6a9b8;--line:#493d50;
+  --pink:#ff8fbd;--pink-soft:#4a3040;--purple:#aaa0ff;
+  --shadow:0 24px 70px rgba(0,0,0,.28)
+}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;background:var(--bg);color:var(--text);
+  font-family:"DM Sans",sans-serif;transition:.35s ease;overflow-x:hidden
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;
+  background-image:radial-gradient(#e7c9da 1px,transparent 1px);background-size:28px 28px
+}
+.ambient{position:fixed;width:420px;height:420px;border-radius:50%;filter:blur(80px);opacity:.24;pointer-events:none}
+.ambient-one{background:#ffb6d5;top:-220px;left:-130px}.ambient-two{background:#c9c0ff;right:-180px;bottom:-200px}
+.topbar{width:min(1080px,calc(100% - 40px));margin:auto;padding:25px 0;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--text);font-family:"Nunito";font-size:21px;font-weight:900}
+.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:12px;background:var(--pink);color:white;box-shadow:0 8px 18px #ff79ae3d}
+.top-actions{display:flex;gap:14px;align-items:center}.date{font-size:12px;color:var(--muted)}
+.icon-button{width:40px;height:40px;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--text);cursor:pointer;font-size:17px;backdrop-filter:blur(12px)}
+main{width:min(1080px,calc(100% - 40px));margin:auto;position:relative;z-index:1}
+.hero{min-height:390px;display:grid;grid-template-columns:1.25fr .75fr;align-items:center;padding:20px 30px 42px}
+.hero-copy{padding-top:20px}.pill{display:inline-block;background:var(--pink-soft);color:#df6093;border-radius:999px;padding:8px 13px;font-size:11px;font-weight:800;letter-spacing:.8px}
+[data-theme="dark"] .pill{color:#ffacd0}
+h1{font-family:"Nunito";font-size:clamp(48px,7vw,76px);line-height:.94;letter-spacing:-3px;margin:20px 0 18px}
+h1 span{color:var(--pink)}.hero p{max-width:520px;color:var(--muted);font-size:16px;line-height:1.7}
+.character-wrap{height:330px;position:relative;display:grid;place-items:center}
+.character-shadow{position:absolute;width:145px;height:25px;background:#8d668022;border-radius:50%;bottom:52px;filter:blur(7px)}
+.character{width:145px;height:205px;position:relative;animation:bob 3.5s ease-in-out infinite}
+.ear{position:absolute;width:45px;height:75px;background:#f4b7cf;border:6px solid #fff0f6;border-radius:55% 55% 45% 45%;top:5px;z-index:0;transform:rotate(-18deg)}
+.ear.right{right:5px;transform:rotate(18deg)}.ear.left{left:5px}
+.face{position:absolute;width:125px;height:115px;background:#fff;left:10px;top:35px;border-radius:48% 48% 45% 45%;box-shadow:0 12px 25px #9d66851a;z-index:2}
+[data-theme="dark"] .face{background:#f6e9f1}.eye{position:absolute;width:9px;height:13px;background:#44313f;border-radius:50%;top:49px}.left-eye{left:38px}.right-eye{right:38px}
+.blush{position:absolute;width:20px;height:9px;background:#ff9cbe88;border-radius:50%;top:66px}.left-blush{left:20px}.right-blush{right:20px}
+.mouth{position:absolute;left:57px;top:58px;font-size:21px;font-weight:900;color:#704e62}
+.body{position:absolute;left:22px;top:128px;width:101px;height:72px;background:#ff8fba;border-radius:45% 45% 35% 35%;z-index:1}
+.heart{position:absolute;z-index:3;left:62px;top:150px;color:white;font-size:25px;transform:rotate(-8deg)}
+.orbit{position:absolute;color:var(--pink);font-weight:bold}.orbit-one{top:55px;left:28%;animation:spin 5s linear infinite}.orbit-two{bottom:72px;right:20%;color:var(--purple);animation:spin 6s linear reverse infinite}
+@keyframes bob{50%{transform:translateY(-9px) rotate(1deg)}}@keyframes spin{50%{transform:translateY(-8px) rotate(20deg)}}
+.mood-section,.garden-section{padding:18px 0}.section-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px}
+.mini-label{display:block;color:var(--pink);font-size:10px;font-weight:900;letter-spacing:1.8px;margin-bottom:4px}.section-heading h2{font-family:"Nunito";font-size:25px;letter-spacing:-.5px}.hint{font-size:12px;color:var(--muted)}
+.mood-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}
+.mood-card{min-height:133px;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:23px;padding:16px 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;backdrop-filter:blur(15px);transition:.22s ease}
+.mood-card:hover{transform:translateY(-5px);box-shadow:0 15px 30px #a75e8320;border-color:#f2a8c8}.mood-card.active{transform:translateY(-5px);background:var(--pink-soft);border-color:#ff94bd;box-shadow:0 15px 35px #ff79ae25}
+.mood-emoji{font-size:36px;margin-bottom:4px}.mood-card span:nth-child(2){font-weight:800;font-size:14px}.mood-card small{font-size:10px;color:var(--muted)}
+.message-section{position:relative;overflow:hidden;margin:32px 0 20px;padding:31px 35px;min-height:260px;border:1px solid #ffb7d2;background:linear-gradient(135deg,#fff1f7,#fffaff);border-radius:32px;box-shadow:var(--shadow)}
+[data-theme="dark"] .message-section{background:linear-gradient(135deg,#3b2937,#302a3b)}
+.message-top{display:flex;align-items:center;gap:11px}.message-icon{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:#fff;color:#ff6fa7;box-shadow:0 8px 18px #b7678618}
+[data-theme="dark"] .message-icon{background:#493644}.message{font-family:"Nunito";font-weight:800;font-size:clamp(25px,4vw,36px);line-height:1.23;max-width:790px;margin:23px 0 23px;letter-spacing:-.7px}
+.another{border:0;background:var(--text);color:var(--bg);border-radius:999px;padding:11px 16px;font:700 12px "DM Sans";cursor:pointer;transition:.2s}.another:hover{transform:translateY(-2px)}.another span{margin-left:6px}
+.message-decoration{position:absolute;right:28px;bottom:20px;color:#e891b4;font-size:12px;letter-spacing:7px}
+.garden{min-height:135px;border:1px solid var(--line);background:var(--surface);border-radius:24px;padding:16px;display:flex;gap:10px;align-items:stretch;overflow:auto}
+.empty-garden{width:100%;display:grid;place-items:center;text-align:center;color:var(--muted);padding:18px}.empty-garden div{font-size:30px;margin-bottom:5px}.empty-garden p{font-weight:700;color:var(--text);font-size:13px}.empty-garden small{font-size:11px}
+.flower{min-width:100px;flex:1;border-radius:18px;background:var(--bg);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;animation:grow .4s ease}.flower span{font-size:34px}.flower strong{font-size:11px}.flower small{color:var(--muted);font-size:9px}
+@keyframes grow{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+.clear{border:0;background:none;color:var(--muted);font:600 11px "DM Sans";cursor:pointer}.clear:hover{color:var(--pink)}
+footer{width:min(1080px,calc(100% - 40px));margin:50px auto 25px;display:flex;justify-content:center;gap:9px;color:var(--muted);font-size:10px;position:relative;z-index:1}
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);padding:11px 17px;background:var(--text);color:var(--bg);border-radius:999px;font-size:12px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:10}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){.hero{grid-template-columns:1fr;padding-left:10px;padding-right:10px}.hero-copy{text-align:center}.hero p{margin:auto}.character-wrap{height:270px}.mood-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:520px){.topbar,main{width:min(100% - 24px,1080px)}.date{display:none}.hero{padding-top:5px}.hero-copy{text-align:center}h1{font-size:50px}.mood-grid{gap:8px}.mood-card{min-height:118px}.message-section{padding:25px 21px}.message{font-size:24px}footer{width:calc(100% - 24px);flex-wrap:wrap}.flower{min-width:88px}}
